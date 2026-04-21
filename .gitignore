@@ -31,7 +31,6 @@ eval_logs/
 eval_dumps/
 # C extensions
 *.so
-scripts/
 backup/
 src/iglu_viz/
 backup_environment.yml
