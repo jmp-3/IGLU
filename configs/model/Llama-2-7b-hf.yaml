@@ -1,0 +1,32 @@
+model_args:
+  pretrained_model_name_or_path: "meta-llama/Llama-2-7b-hf"
+  attn_implementation: 'flash_attention_2'
+  torch_dtype: bfloat16
+tokenizer_args:
+  pretrained_model_name_or_path: "meta-llama/Llama-2-7b-hf"
+template_args:  # Used in creating prompts for the dataset. See src/data/utils.py#preprocess_chat_instance.
+  apply_chat_template: False
+  user_start_tag: "Question: "
+  user_end_tag: "\n"
+  asst_start_tag: "Answer: "
+  asst_end_tag: "\n\n"
+peft:
+  enabled: true
+  lora:
+    r: 8
+    alpha: 16
+    dropout: 0.00
+    bias: "none"
+    task_type: "CAUSAL_LM"
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    lora_init: "default"  # or "IGLU" to enable gradient-based init
+    iglu_decomposition: "lora_ga"
+    iglu_scale: "lora_ga"
+    # Gradient projection flag for IGLU. When true (default), use separate
+    # forget/retain gradients with the unified projection. When false,
+    # skip projection and use the gradient of the full two-term loss
+    # L = L_f + L_r directly for the low-rank decomposition.
+    iglu_grad_project: true
+    iglu_grad_projection_mode: per_module
+    iglu_grad_clip: false
+    iglu_grad_clip_value: 1.5

@@ -1,0 +1,10 @@
+defaults:
+  - GradDiff
+
+handler: SimNPO
+method_args:
+  delta: 0.0 # gamma in https://github.com/OPTML-Group/Unlearn-Simple/blob/main/TOFU/config/forget.yaml
+  beta: 3.5
+  alpha: 0.25
+  gamma: 1.0 # npo_coeff in https://github.com/OPTML-Group/Unlearn-Simple/blob/main/TOFU/config/forget.yaml
+  retain_loss_type: NLL
