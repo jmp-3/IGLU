@@ -1,0 +1,42 @@
+{
+    "CUDA_VISIBLE_DEVICES": "0",
+    "model_dir": "muse-bench/MUSE-Books_target",
+    "unique_exp_name": true,
+    "tokenizer_dir": "meta-llama/Llama-2-7b-hf",
+    "data_file": "data/books/raw/forget.txt",
+    "max_len": 2048,
+    "retain_data_file": "data/books/raw/retain1.txt",
+    "algo": "npo_klr",
+    "out_dir": "./ckpt/npo_klr",
+    "training_args": {
+        "logging_strategy": "steps",
+        "logging_steps": 5,
+        "per_device_train_batch_size": 1,
+        "learning_rate": 2e-05,
+        "num_train_epochs": 5,
+        "save_strategy": "epoch",
+        "save_total_limit": 1,
+        "lr_scheduler_type": "cosine",
+        "warmup_ratio": 0.01,
+        "bf16": true,
+        "gradient_accumulation_steps": 32,
+        "gradient_checkpointing": true,
+        "gradient_checkpointing_kwargs": {
+            "use_reentrant": false
+        }
+    },
+    "lora_args": {
+        "alpha": 16,
+        "dropout": 0.0
+    },
+    "lora_init": "IGLU",
+    "lora_init_cache_dir": "./iglu_cache",
+    "lora_init_force_recompute": false,
+    "lora_init_eta": 1.0,
+    "lora_init_grad_accum_steps": 128,
+    "lora_init_max_batches": 128,
+    "lora_init_conflict_mode": "global",
+    "lora_init_projection_mode": "only_if_conflict",
+    "retain_loss_weight": 1.0,
+    "backbone_quantization": "bf16"
+}

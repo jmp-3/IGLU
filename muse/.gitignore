@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+data/
+ckpt/
+results/
+temp/
+wandb/
+iglu_cache/
+*.csv
+*.ipynb
