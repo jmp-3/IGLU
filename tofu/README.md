@@ -99,9 +99,8 @@ If you use this code, please cite the IGLU paper and the upstream OpenUnlearning
 ```bibtex
 @article{iglu2026,
   title   = {A Design Space for Low-Rank Adapters Initialization in Machine Unlearning},
-  author  = {<TODO: authors>},
+  author  = {Removed for anonymization},
   year    = {2026},
-  note    = {<TODO: venue / arxiv link>}
 }
 
 @article{openunlearning2025,
