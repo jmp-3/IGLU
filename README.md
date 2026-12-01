@@ -16,9 +16,8 @@ The repository has two independent codebases, one per benchmark. Each has its ow
 ```bibtex
 @article{iglu2026,
   title   = {A Design Space for Low-Rank Adapters Initialization in Machine Unlearning},
-  author  = {<TODO: authors>},
+  author  = {Removed for anonymization},
   year    = {2026},
-  note    = {<TODO: venue / arxiv link>}
 }
 ```
 
